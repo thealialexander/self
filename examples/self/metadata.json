@@ -1,0 +1,13 @@
+{
+  "self_version": "0.5",
+  "profile": "core",
+  "metadata_schema": "self.metadata.v1",
+  "package_name": "Self Starter Agent",
+  "created_at": "2026-05-08",
+  "installed_at": "not installed yet",
+  "customized_from": "Self Context Standard v0.5",
+  "generator": "Self starter example",
+  "generator_version": "0.5.0",
+  "maintainer_label": "Self Context Standard proposal",
+  "diagnostic_note": "Minimal stamp for troubleshooting, debugging, or diagnostics regarding the Self system itself. Routing and trigger metadata live in markdown frontmatter and manifest.json. Do not put model details or private user facts here."
+}

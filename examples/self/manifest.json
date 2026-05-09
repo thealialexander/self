@@ -1,0 +1,223 @@
+{
+  "self_version": "0.5",
+  "profile": "core",
+  "name": "Self Starter Agent",
+  "metadata_format": "yaml-frontmatter",
+  "progressive_disclosure": {
+    "entrypoint": "self/SELF.md",
+    "default_rule": "load-self-first",
+    "private_context_default": "exclude-unless-requested",
+    "skill_trigger": {
+      "examples": [
+        "who the assistant is",
+        "what environment it is running in",
+        "what it can access or remember",
+        "first-use setup after adding the Self skill",
+        "the Self package version, created date, installed date, or generator",
+        "how the user's stated preferences, habits, values, beliefs, worldview, religion, philosophy, or existential framing should shape the response",
+        "adding, editing, moving, removing, or explaining files, rules, or remembered content inside the Self folder",
+        "checking whether a Self edit should also refine SKILL.md, SELF.md, or bridge instructions"
+      ],
+      "when_in_doubt": "check Self before answering from memory"
+    }
+  },
+  "files": [
+    {
+      "slot": "skill",
+      "path": "self/SKILL.md",
+      "privacy": "public",
+      "default_load": "activation",
+      "description": "Agent Skills compatibility entrypoint."
+    },
+    {
+      "slot": "self",
+      "path": "self/SELF.md",
+      "privacy": "public",
+      "default_load": "required",
+      "description": "Canonical entrypoint and slot catalog.",
+      "trigger_hints": [
+        "editing files or rules inside self",
+        "self-system maintenance",
+        "created or installed Self diagnostics"
+      ]
+    },
+    {
+      "slot": "model",
+      "path": "self/model.md",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Model creator, provider, name, references, capabilities, and known limits.",
+      "trigger_hints": [
+        "assistant identity",
+        "model maker or provider",
+        "model name or capabilities"
+      ]
+    },
+    {
+      "slot": "orch",
+      "path": "self/orch.md",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Workflow coordination for routing, context loading, tool mediation, model or subagent selection, private context, adaptation notes, and fallbacks.",
+      "trigger_hints": [
+        "routing or orchestration behavior",
+        "context loading workflow",
+        "model or subagent selection",
+        "tool mediation",
+        "model or harness adaptation"
+      ]
+    },
+    {
+      "slot": "harness",
+      "path": "self/harness.md",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Access interface, available surfaces, harness capabilities, tool routes, permissions, and limits.",
+      "trigger_hints": [
+        "runtime environment",
+        "tool access",
+        "harness capabilities",
+        "script or app routing"
+      ]
+    },
+    {
+      "slot": "user",
+      "path": "self/user.md",
+      "privacy": "private",
+      "default_load": "summary",
+      "description": "User-stated biography, professional context, preferences, beliefs, habits, routines, decision preferences, workflows, and communication defaults.",
+      "trigger_hints": [
+        "user-specific context",
+        "professional context",
+        "preferences or beliefs",
+        "habits or routines",
+        "decision or planning preferences",
+        "belief-aware personalization",
+        "worldview, religion, philosophy, or existential framing"
+      ],
+      "private_trigger_hints": [
+        "personalization",
+        "belief-aware context",
+        "remembered preferences",
+        "remembered habits",
+        "belief updates"
+      ]
+    },
+    {
+      "slot": "scripts",
+      "path": "self/scripts/README.md",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Executable helpers, harness actions, permissions, and failure modes."
+    },
+    {
+      "slot": "skills",
+      "path": "self/skills/README.md",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Native skills and behavior patches."
+    },
+    {
+      "slot": "chrono",
+      "path": "self/chrono/latest.md",
+      "privacy": "private",
+      "default_load": "summary",
+      "description": "Compact session continuity without transcripts.",
+      "trigger_hints": [
+        "prior sessions or continuity",
+        "session history"
+      ],
+      "private_trigger_hints": [
+        "continuity"
+      ]
+    },
+    {
+      "slot": "security",
+      "path": "self/security.md",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Trust boundaries, context disclosure controls, and update safety."
+    },
+    {
+      "slot": "metadata",
+      "path": "self/metadata.json",
+      "privacy": "public",
+      "default_load": "summary",
+      "description": "Minimal Self package stamp for created date, installed date, generator, and diagnostics."
+    }
+  ],
+  "resources": [
+    {
+      "slot": "scripts.shell",
+      "path": "self/scripts/shell.md",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.browser",
+      "path": "self/scripts/browser.md",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.quit-claude-macos",
+      "path": "self/scripts/quit-claude.sh",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.quit-codex-macos",
+      "path": "self/scripts/quit-codex.sh",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.quit-claude-windows",
+      "path": "self/scripts/quit-claude.ps1",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.quit-codex-windows",
+      "path": "self/scripts/quit-codex.ps1",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.self-sync",
+      "path": "self/scripts/sync-self.js",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "scripts.self-validate",
+      "path": "self/scripts/validate-self.js",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "skills.progressive-disclosure",
+      "path": "self/skills/progressive-disclosure.md",
+      "privacy": "public",
+      "default_load": "on-demand"
+    },
+    {
+      "slot": "skills.first-use",
+      "path": "self/skills/first-use.md",
+      "privacy": "public",
+      "default_load": "on-demand",
+      "trigger_hints": [
+        "first-use setup",
+        "onboarding after adding Self",
+        "completing unknown Self fields",
+        "wiring Self into a project"
+      ]
+    },
+    {
+      "slot": "chrono.sessions",
+      "path": "self/chrono/sessions.md",
+      "privacy": "private",
+      "default_load": "on-demand"
+    }
+  ]
+}

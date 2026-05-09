@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Self Standard for AI Agents and LLM Chats</title>
+    <meta
+      name="description"
+      content="A portable folder and Markdown standard for Self, progressive disclosure, and harness-aware LLM apps."
+    >
+    <link rel="canonical" href="https://selfmd.pages.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://selfmd.pages.dev/">
+    <meta property="og:title" content="Self Standard for AI Agents and LLM Chats">
+    <meta
+      property="og:description"
+      content="A portable folder and Markdown standard for Self, progressive disclosure, and harness-aware LLM apps."
+    >
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Self Standard for AI Agents and LLM Chats">
+    <meta
+      name="twitter:description"
+      content="A portable folder and Markdown standard for Self, progressive disclosure, and harness-aware LLM apps."
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="https://selfmd.pages.dev/" aria-label="Self Standard home">
+          <span class="brand-mark" aria-hidden="true">self/</span>
+          <span>Self Standard</span>
+        </a>
+        <div class="header-actions">
+          <nav class="nav" aria-label="Primary navigation">
+            <a href="#explorer" data-priority="1">Explorer</a>
+            <a href="#questions" data-priority="2">Example Questions</a>
+            <a href="#install" data-priority="3">Install</a>
+            <a href="#developers" data-priority="4">Developers</a>
+          </nav>
+          <a
+            class="repo-badge"
+            id="repoBadge"
+            href="https://github.com/thealialexander/self"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open GitHub repository"
+          >
+            <svg class="repo-badge-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8C0 11.53 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z"
+              ></path>
+            </svg>
+            <!-- Kept in markup intentionally; hidden on mobile via CSS for a shorter navbar. -->
+            <span class="repo-badge-name" id="repoBadgeName">thealialexander/self</span>
+            <span class="repo-badge-stars">
+              <svg class="repo-star-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M8 0.5L10.2 5.1L15.2 5.8L11.6 9.3L12.5 14.3L8 11.9L3.5 14.3L4.4 9.3L0.8 5.8L5.8 5.1L8 0.5Z"
+                ></path>
+              </svg>
+              <span id="repoBadgeStars">...</span>
+            </span>
+          </a>
+          <div class="page-context-menu" id="pageContextMenu">
+            <button class="page-context-button page-context-copy" id="copyPageButton" type="button" aria-label="Copy page">
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path
+                  d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+                <path
+                  d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+              <span>Copy page</span>
+            </button>
+            <button
+              class="page-context-button page-context-toggle"
+              id="copyPageMenuButton"
+              type="button"
+              aria-label="More actions"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.25 4.5L6 8.25L9.75 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <div class="page-context-dropdown" id="copyPageMenu" role="menu" hidden></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero-section">
+        <div class="hero-copy">
+          <p class="kicker">Version 0.5 proposal</p>
+          <h1>You should be able to ask your AI about itself.</h1>
+          <p class="lead">
+            The Self standard is a schema for model identity, orchestration and harness disclosure, and user preferences. It allows the AI to become self referential.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="#explorer">Explore schema</a>
+            <a class="button" href="setup/">Customize</a>
+            <button class="button" id="downloadBundle" type="button">
+              <span>Download</span>
+              <span class="button-meta" id="zipSize">...</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Self folder visual map">
+          <div class="folder-shell" id="heroFolderShell" data-view="grid">
+            <div class="folder-title">
+              <div class="folder-title-main">
+                <span class="folder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M3 7.5C3 6.67157 3.67157 6 4.5 6H9.17157C9.56939 6 9.95093 6.15804 10.2322 6.43934L11.5607 7.76777C11.842 8.04907 12.2235 8.20711 12.6213 8.20711H19.5C20.3284 8.20711 21 8.87868 21 9.70711V16.5C21 17.8807 19.8807 19 18.5 19H5.5C4.11929 19 3 17.8807 3 16.5V7.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </span>
+                <span>self/</span>
+              </div>
+              <button
+                class="folder-view-toggle"
+                id="heroFolderViewToggle"
+                type="button"
+                aria-pressed="false"
+                aria-label="Switch to tree view"
+                title="Switch between grid and tree view"
+              >
+                <span class="sr-only">Toggle folder view</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M4.25 6.25L8 10L11.75 6.25"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <div class="folder-body">
+              <div class="folder-grid">
+                <span>SKILL.md</span>
+                <span>SELF.md</span>
+                <span>orch.md</span>
+                <span>model.md</span>
+                <span>user.md</span>
+                <span>harness.md</span>
+                <span>skills/</span>
+                <span>scripts/</span>
+                <span>security.md</span>
+                <span>chrono/</span>
+                <span>metadata.json</span>
+                <span>manifest.json</span>
+              </div>
+              <pre class="folder-tree" hidden><code>self/
+|-- SKILL.md         # Agent Skills entrypoint
+|-- SELF.md          # map and slot catalog
+|-- orch.md
+|-- model.md
+|-- user.md          # private
+|-- harness.md
+|-- skills/
+|   `-- README.md
+|-- scripts/
+|   `-- README.md
+|-- security.md
+|-- chrono/          # private
+|   `-- latest.md
+|-- metadata.json
+`-- manifest.json    # machine-readable index</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="standard" class="section band">
+        <div class="section-heading">
+          <p class="kicker">Built with You in mind</p>
+          <h2>Self is not another giant prompt file.</h2>
+          <p>
+            It is a small canonical entrypoint plus scoped Markdown slots. Each file starts with
+            Skills-style frontmatter, then keeps descriptions, procedures, tables,
+            and examples in the body for triggered loading.
+          </p>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle">
+            <h3>Map first</h3>
+            <p>Agents start with <code>self/SELF.md</code>, then decide whether deeper files are relevant.</p>
+          </article>
+          <article class="principle">
+            <h3>Markdown canonical</h3>
+            <p>Humans can read or import the folder without a parser. The manifest helps tools validate it.</p>
+          </article>
+          <article class="principle">
+            <h3>Shaped like Skills</h3>
+            <p>Metadata is cheap and always indexable. Instructions and resources load only after a trigger.</p>
+          </article>
+          <article class="principle">
+            <h3>Privacy built-in</h3>
+            <p><code>user.md</code> and <code>chrono/</code> are consent-gated and excluded from shared context unless the user asks.</p>
+          </article>
+          <article class="principle">
+            <h3>Harness aware</h3>
+            <p>The assistant can understand its app surface, scripts, tools, permissions, and common failure modes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="explorer" class="section">
+        <div class="section-heading compact">
+          <p class="kicker">Schema explorer</p>
+          <h2>Open only the slot the task needs.</h2>
+          <p>
+            Choose a slot to see its Skills-style frontmatter, loading rule, and example content.
+            The explorer mirrors the starter folder embedded in this page.
+          </p>
+        </div>
+
+        <div class="explorer-layout">
+          <div class="slot-list" id="slotList" role="list" aria-label="Self slots"></div>
+          <article class="slot-detail" aria-live="polite">
+            <div class="slot-detail-top">
+              <div>
+                <p class="kicker" id="slotPrivacy">Public</p>
+                <h3 id="slotTitle">Self</h3>
+              </div>
+              <span class="load-badge" id="slotLoad">summary</span>
+            </div>
+            <p id="slotPurpose"></p>
+            <dl class="metadata-grid" id="slotMetadata"></dl>
+            <div class="code-toolbar">
+              <span id="slotPath">self/SELF.md</span>
+              <div class="toolbar-actions">
+                <button class="mini-button" id="copySlot" type="button">Copy file</button>
+                <button class="mini-button" id="codeModeToggle" type="button" aria-pressed="false">Light mode</button>
+              </div>
+            </div>
+            <pre class="code-block"><code id="slotExample"></code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="progressive-disclosure" class="section band">
+        <div class="section-heading">
+          <p class="kicker">Primitive</p>
+          <h2>Progressive disclosure is normative.</h2>
+          <p>
+            The standard treats context as a budget and a trust boundary. A conforming
+            agent can explain why it opened a file, and why it left the rest alone.
+          </p>
+        </div>
+
+        <div class="disclosure-flow" aria-label="Progressive disclosure flow">
+          <div class="flow-step">
+            <span class="step-number">1</span>
+            <h3>Read map</h3>
+            <p><code>self/SELF.md</code> lists slots, privacy, summaries, and open conditions.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step">
+            <span class="step-number">2</span>
+            <h3>Select slot</h3>
+            <p>The task, user request, or harness error chooses the next file.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step">
+            <span class="step-number">3</span>
+            <h3>Open detail</h3>
+            <p>Full Markdown is loaded only when its frontmatter and slot catalog permit it.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step">
+            <span class="step-number">4</span>
+            <h3>Report use</h3>
+            <p>The agent can state which Self files influenced its answer.</p>
+          </div>
+        </div>
+
+        <div class="validator">
+          <div>
+            <p class="kicker">Local validator</p>
+            <h3>Embedded starter checks</h3>
+            <p>
+              These checks run in the browser against the examples embedded in
+              <code>app.js</code>. No network or server is used.
+            </p>
+            <p>
+              For Agent Skills conformance, run the official validator locally:
+              <code>uvx --from skills-ref agentskills validate examples/self</code>.
+            </p>
+          </div>
+          <ul class="check-list" id="validationResults" aria-live="polite"></ul>
+        </div>
+      </section>
+
+      <section id="questions" class="section">
+        <div class="section-heading compact">
+          <p class="kicker">Example questions</p>
+          <h2>Route the question before loading the memory.</h2>
+          <p>
+            These examples show how Self answers identity, environment, continuity,
+            belief, metadata, and app-control questions without opening every file.
+          </p>
+        </div>
+
+        <div class="question-grid" id="questionExamples" aria-label="Example Self question routes"></div>
+      </section>
+
+      <section id="install" class="section">
+        <div class="section-heading compact install-heading">
+          <div>
+            <p class="kicker">Install Self</p>
+            <h2>Download the folder, then give it to your agent.</h2>
+            <p>
+              Start with the full starter zip so <code>self/SELF.md</code>,
+              private placeholder slots, security policy, native Skill wrappers,
+              and adapter templates are all present together.
+            </p>
+          </div>
+          <div class="platform-toggle" aria-label="Choose install target">
+            <button class="platform-option active" type="button" data-platform="codex" aria-pressed="true">OpenAI Codex</button>
+            <button class="platform-option" type="button" data-platform="claude" aria-pressed="false">Anthropic Claude</button>
+          </div>
+        </div>
+
+        <div class="install-layout">
+          <article class="install-step">
+            <div class="install-step-number">1</div>
+            <div class="install-step-body">
+              <h3>Download</h3>
+              <p>Install the complete starter package first. It includes the <code>self/</code> folder and harness bridge examples.</p>
+              <button class="button primary" id="downloadBundleInstall" type="button">
+                <span>Download</span>
+                <span class="button-meta" id="installZipSize">...</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="install-step">
+            <div class="install-step-number">2</div>
+            <div class="install-step-body">
+              <h3>Connect</h3>
+              <p>After unzipping the package, paste this into your agent <strong>or</strong> ask it to follow <code>self/skills/first-use.md</code>.</p>
+              <div class="install-instruction-panel">
+                <div class="code-toolbar">
+                  <span id="installInstructionTitle">Codex instruction</span>
+                  <button class="mini-button" id="copyInstallInstruction" type="button">Copy instruction</button>
+                </div>
+                <pre class="code-block"><code id="installInstructionSnippet"></code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-step">
+            <div class="install-step-number">3</div>
+            <div class="install-step-body">
+              <h3>Advanced bridge file</h3>
+              <p>The path below is inside the downloaded starter zip. In this repo, the source files live under <code>examples/codex/</code> and <code>examples/claude/</code>.</p>
+              <div class="install-code-stack">
+                <div class="install-code-group">
+                  <div class="code-toolbar">
+                    <span id="installBridgePath">adapters/codex/AGENTS.md</span>
+                    <button class="mini-button" id="copyInstallBridge" type="button">Copy bridge</button>
+                  </div>
+                  <pre class="code-block"><code id="installBridgeSnippet"></code></pre>
+                </div>
+                <div class="install-code-group">
+                  <div class="code-toolbar">
+                    <span>self/skills/first-use.md</span>
+                    <button class="mini-button" id="copyFirstUse" type="button">Copy first-use</button>
+                  </div>
+                  <pre class="code-block"><code id="firstUseSnippet"></code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="manifest" class="section band">
+        <div class="section-heading compact">
+          <p class="kicker">Developers: Extend Self to your App</p>
+          <h2>The JSON is the machine-readable table of contents.</h2>
+          <p>
+            Markdown stays canonical for humans and works great for LLM Skills. But, <code>manifest.json</code> lets tools discover,
+            validate, index, package, and selectively load Self without opening every file. This allows Self to be built into other applications that use AI.
+          </p>
+        </div>
+
+        <div class="manifest-layout">
+          <article class="manifest-card">
+            <span class="card-number">01</span>
+            <h3>Discovery</h3>
+            <p>Find the entrypoint, supported version, profile, metadata format, and available slots.</p>
+          </article>
+          <article class="manifest-card">
+            <span class="card-number">02</span>
+            <h3>Validation</h3>
+            <p>Check that declared paths exist, privacy flags are present, and Markdown files have frontmatter.</p>
+          </article>
+          <article class="manifest-card">
+            <span class="card-number">03</span>
+            <h3>Selective loading</h3>
+            <p>Index cheap metadata first, then open one file or resource only when a trigger matches.</p>
+          </article>
+          <article class="manifest-card">
+            <span class="card-number">04</span>
+            <h3>Consent-gated context</h3>
+            <p>After Self is installed, keep private slot contents out of model context unless the user asks for personalization, beliefs, or continuity.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="developers" class="section band">
+        <div class="section-heading compact">
+          <p class="kicker">Developers</p>
+          <h2>Integrate Self as a package, inside your service.</h2>
+          <p>
+            Apps can treat <code>manifest.json</code> as a machine-readable index,
+            route requests to the smallest relevant slot, and serve per-user Self
+            state without prompt dumping.
+          </p>
+        </div>
+
+        <div class="developer-grid">
+          <article class="developer-card">
+            <div class="developer-card-header developer-download-row">
+              <h3>Download package</h3>
+              <button
+                class="developer-download-icon"
+                id="downloadBundleDeveloper"
+                type="button"
+                aria-label="Download package"
+                title="Download package"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 4.5V14.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M8.25 11L12 14.75L15.75 11"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M5 18.5H19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p>Start from the same complete starter package, then replace placeholder files with app-specific and user-specific state.</p>
+          </article>
+          <article class="developer-card">
+            <h3>Fill app-owned slots</h3>
+            <p>Populate <code>model.md</code>, <code>harness.md</code>, and <code>orch.md</code> from your app: model creator/provider facts, runtime surfaces, permissions, memory assembly, and fallback behavior.</p>
+          </article>
+          <article class="developer-card">
+            <h3>Route by manifest</h3>
+            <p>Load <code>manifest.json</code> in a service layer, index names and descriptions, then retrieve only <code>SELF.md</code> plus the selected slot for each agent request.</p>
+          </article>
+          <article class="developer-card">
+            <h3>Serve each user</h3>
+            <p>Store <code>user.md</code> and <code>chrono/</code> per user with explicit read/write rules. Load them only for personalization, beliefs, continuity, or user-approved updates.</p>
+          </article>
+          <article class="developer-card">
+            <h3>Expose app tools</h3>
+            <p>Use <code>scripts/</code> to describe safe app endpoints and tool actions, such as browser state, account settings, open panels, logs, or retryable harness actions.</p>
+          </article>
+          <article class="developer-card">
+            <h3>Keep React thin</h3>
+            <p>In React apps, render slot summaries and controls from API responses. Keep permission checks, private slot reads, and agent context assembly on the server or trusted runtime.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a href="LICENSE">MIT License</a>
+        <button class="footer-link" id="downloadBundleFooter" type="button">Download</button>
+        <a href="https://github.com/thealialexander/self">Proposed by Ali Alexander</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

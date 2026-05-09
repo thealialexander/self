@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customize Self Skill - Setup Wizard</title>
+    <meta
+      name="description"
+      content="Customize a local Self Skill folder before downloading it."
+    >
+    <link rel="canonical" href="https://selfmd.pages.dev/setup/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://selfmd.pages.dev/setup/">
+    <meta property="og:title" content="Customize Self Skill - Setup Wizard">
+    <meta property="og:description" content="Customize a local Self Skill folder before downloading it.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Customize Self Skill - Setup Wizard">
+    <meta name="twitter:description" content="Customize a local Self Skill folder before downloading it.">
+    <link rel="stylesheet" href="../styles.css">
+    <script defer src="../app.js"></script>
+    <script defer src="setup.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="https://selfmd.pages.dev/" aria-label="Self Standard home">
+          <span class="brand-mark" aria-hidden="true">self/</span>
+          <span>Self Standard</span>
+        </a>
+        <div class="header-actions">
+          <nav class="nav" aria-label="Primary navigation">
+            <a href="../index.html#explorer">Explorer</a>
+            <a href="../index.html#install">Install</a>
+            <a href="../index.html#developers">Developers</a>
+          </nav>
+          <a class="button black setup-header-button" href="../index.html">Proposal</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="setup-page">
+      <section class="setup-hero">
+        <div>
+          <p class="kicker">Skill setup wizard</p>
+          <h1>Customize your Self folder before download.</h1>
+          <p class="lead">
+            Use this wizard to setup Skill-ready <code>self/</code> package with your preferences, privacy boundaries, and trigger metadata already aligned.
+          </p>
+        </div>
+        <aside class="setup-local-panel" aria-label="Local generation notice">
+          <div class="setup-ai-toggle" aria-disabled="true">
+            <span>Use AI to assist</span>
+            <button
+              class="setup-switch"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Use AI to assist coming later"
+              disabled
+            >
+              <span></span>
+            </button>
+            <span class="setup-disabled-pill">Coming soon</span>
+          </div>
+          <p>
+            Your answers stay in your local browser session and the ZIP is generated on this device.
+          </p>
+        </aside>
+      </section>
+
+      <section class="setup-shell" aria-label="Self setup wizard">
+        <div class="setup-steps" id="setupSteps">
+          <details class="setup-step" open>
+            <summary>
+              <span>1</span>
+              <strong>Model</strong>
+              <small>Maker, model name, references, capabilities</small>
+            </summary>
+            <div class="setup-step-body">
+              <label class="setup-field">
+                <span>Model creator</span>
+                <input data-setup-field="model.creator" type="text">
+                <small>The company or lab that made the model, such as Anthropic, OpenAI, or Google.</small>
+              </label>
+              <label class="setup-field">
+                <span>Model provider</span>
+                <input data-setup-field="model.provider" type="text">
+                <small>The service currently providing access to the model. This may match the creator, but it is not the app or harness.</small>
+              </label>
+              <label class="setup-field">
+                <span>Model name</span>
+                <input data-setup-field="model.name" type="text">
+                <small>Example: Claude Sonnet 4.5, GPT-5.2, Gemini 3 Pro, or unknown.</small>
+              </label>
+              <label class="setup-field">
+                <span>Model version or release date</span>
+                <input data-setup-field="model.versionDate" type="text">
+                <small>Use a version, date, or release label if known.</small>
+              </label>
+              <label class="setup-field">
+                <span>Model release notes URL</span>
+                <input data-setup-field="model.releaseNotesUrl" type="url">
+              </label>
+              <label class="setup-field">
+                <span>Model card URL</span>
+                <input data-setup-field="model.modelCardUrl" type="url">
+              </label>
+              <label class="setup-field">
+                <span>Benchmark or eval URL</span>
+                <input data-setup-field="model.benchmarkUrl" type="url">
+              </label>
+              <label class="setup-field">
+                <span>Known capabilities</span>
+                <textarea data-setup-field="model.knownCapabilities" rows="3"></textarea>
+                <small>List only capabilities disclosed by the provider, service, or user setup.</small>
+              </label>
+              <label class="setup-field">
+                <span>Known limits</span>
+                <textarea data-setup-field="model.knownLimits" rows="3"></textarea>
+                <small>List model limitations, uncertainty, or things the assistant should not claim.</small>
+              </label>
+            </div>
+          </details>
+
+          <details class="setup-step">
+            <summary>
+              <span>2</span>
+              <strong>Harness</strong>
+              <small>Interface, capabilities, and routes</small>
+            </summary>
+            <div class="setup-step-body">
+              <label class="setup-field">
+                <span>Harness name</span>
+                <input data-setup-field="harness.name" type="text">
+                <small>The app, site, CLI, IDE, desktop client, third-party wrapper, or custom runtime the user is actually using.</small>
+              </label>
+              <label class="setup-field">
+                <span>Harness provider or operator</span>
+                <input data-setup-field="harness.provider" type="text">
+                <small>Example: Anthropic, OpenAI, Google, Cursor, a company team, or local custom setup.</small>
+              </label>
+              <label class="setup-field">
+                <span>Interface type</span>
+                <select data-setup-field="harness.interfaceType">
+                  <option value="Unknown">Unknown</option>
+                  <option value="Website">Website</option>
+                  <option value="Desktop app">Desktop app</option>
+                  <option value="CLI">CLI</option>
+                  <option value="IDE extension">IDE extension</option>
+                  <option value="Third-party wrapper">Third-party wrapper</option>
+                  <option value="Custom harness">Custom harness</option>
+                </select>
+                <small>This is the access interface, not the model name.</small>
+              </label>
+              <label class="setup-field">
+                <span>Access details</span>
+                <textarea data-setup-field="harness.accessDetails" rows="3"></textarea>
+                <small>Optional URL, app name, command name, workspace behavior, account scope, or launch notes.</small>
+              </label>
+              <label class="setup-field">
+                <span>Available surfaces</span>
+                <textarea data-setup-field="harness.surfaces" rows="4"></textarea>
+                <small>List the app surfaces the assistant may see, such as files, browser, terminal, or desktop controls.</small>
+              </label>
+              <label class="setup-field">
+                <span>Capabilities and integrations</span>
+                <textarea data-setup-field="harness.capabilities" rows="4"></textarea>
+                <small>List safe harness features, APIs, endpoints, connectors, or state snapshots the assistant may inspect or invoke.</small>
+              </label>
+              <label class="setup-field">
+                <span>Script and tool routing</span>
+                <textarea data-setup-field="harness.routes" rows="4"></textarea>
+                <small>Map common requests to tools or files, such as browser retry to <code>scripts/browser.md</code>.</small>
+              </label>
+              <label class="setup-field">
+                <span>Permission boundaries</span>
+                <textarea data-setup-field="harness.permissionBoundaries" rows="3"></textarea>
+                <small>State what requires confirmation, what cannot be assumed, and how to fail safely.</small>
+              </label>
+              <label class="setup-field">
+                <span>Known harness limits</span>
+                <textarea data-setup-field="harness.knownLimits" rows="3"></textarea>
+                <small>List limits from the app, permissions, shell, browser, APIs, sandbox, or available tools.</small>
+              </label>
+            </div>
+          </details>
+
+          <details class="setup-step">
+            <summary>
+              <span>3</span>
+              <strong>Orchestration</strong>
+              <small>Workflow coordination defaults</small>
+            </summary>
+            <div class="setup-step-body">
+              <label class="setup-field">
+                <span>Default routing workflow</span>
+                <textarea data-setup-field="orch.routingWorkflow" rows="3"></textarea>
+                <small>Declare how the system chooses the next file, tool, model, subagent, or fallback when a request arrives.</small>
+              </label>
+              <label class="setup-field">
+                <span>Context loading workflow</span>
+                <textarea data-setup-field="orch.contextWorkflow" rows="3"></textarea>
+                <small>Keep this compact. The assistant should start with <code>SELF.md</code> and open only relevant slots.</small>
+              </label>
+              <label class="setup-field">
+                <span>Tool mediation workflow</span>
+                <textarea data-setup-field="orch.toolWorkflow" rows="3"></textarea>
+                <small>Explain how tool use is coordinated with harness permissions and script routes.</small>
+              </label>
+              <label class="setup-field">
+                <span>Model or subagent selection workflow</span>
+                <textarea data-setup-field="orch.selectionWorkflow" rows="3"></textarea>
+                <small>Optional. Use this when the harness can choose models, subagents, modes, or specialists.</small>
+              </label>
+              <label class="setup-field">
+                <span>Private context workflow</span>
+                <textarea data-setup-field="orch.privateContextWorkflow" rows="3"></textarea>
+                <small>State when private files such as <code>user.md</code> or <code>chrono/</code> may participate.</small>
+              </label>
+              <label class="setup-field">
+                <span>Harness route summary</span>
+                <textarea data-setup-field="orch.harnessRouteSummary" rows="3"></textarea>
+                <small>Repeat the main harness routes here so orchestration remains useful even if users skip this file.</small>
+              </label>
+              <label class="setup-field">
+                <span>Model and harness adaptation notes</span>
+                <textarea data-setup-field="orch.adaptationNotes" rows="3"></textarea>
+                <small>Optional notes about disclosed model or harness strengths, limits, quirks, and habits to navigate.</small>
+              </label>
+              <label class="setup-field">
+                <span>Fallback workflow</span>
+                <textarea data-setup-field="orch.fallbackWorkflow" rows="3"></textarea>
+                <small>Explain what to do when a slot, route, tool, script, model, or subagent is missing.</small>
+              </label>
+              <label class="setup-field">
+                <span>User-facing workflow defaults</span>
+                <textarea data-setup-field="orch.userWorkflowDefaults" rows="3"></textarea>
+                <small>Broad process defaults only. Personal style and preferences still belong in <code>user.md</code>.</small>
+              </label>
+            </div>
+          </details>
+
+          <details class="setup-step">
+            <summary>
+              <span>4</span>
+              <strong>User</strong>
+              <small>Private personalization sections</small>
+            </summary>
+            <div class="setup-step-body">
+              <div class="setup-callout">
+                <strong>Private by default.</strong>
+                <span>These answers go into <code>user.md</code>, which Self treats as consent-gated personal context.</span>
+              </div>
+              <label class="setup-field">
+                <span>Personal biography</span>
+                <textarea data-setup-field="user.biography" rows="4"></textarea>
+                <small>Example: name, background, location, family details, or anything personal the assistant should not infer.</small>
+              </label>
+              <label class="setup-field">
+                <span>Professional work context</span>
+                <textarea data-setup-field="user.work" rows="4"></textarea>
+                <small>Example: field, job, professional acumen, current projects, recurring constraints, or places where the user wants help filling gaps.</small>
+              </label>
+              <label class="setup-field">
+                <span>Communication preferences</span>
+                <textarea data-setup-field="user.communication" rows="4"></textarea>
+                <small>Example: Verbosity, tone, specificity, formatting, and how direct the assistant should be.</small>
+              </label>
+              <label class="setup-check">
+                <input type="checkbox" data-setup-field="user.includeBeliefs">
+                <span>Include a Beliefs And Worldview section</span>
+              </label>
+              <label class="setup-field setup-beliefs-field">
+                <span>Beliefs and worldview</span>
+                <textarea data-setup-field="user.beliefs" rows="4"></textarea>
+                <small>Sensitive context. Add only user-stated beliefs, values, philosophical preferences, or answer boundaries.</small>
+              </label>
+              <div class="setup-suggestions">
+                <h3>Suggested sections</h3>
+                <div id="suggestedSections"></div>
+              </div>
+              <div class="setup-custom-sections">
+                <div class="setup-custom-header">
+                  <h3>Custom sections</h3>
+                  <button class="mini-button" id="addCustomSection" type="button">Add section</button>
+                </div>
+                <div id="customSections"></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="setup-step">
+            <summary>
+              <span>5</span>
+              <strong>Package</strong>
+              <small>Self system stamp</small>
+            </summary>
+            <div class="setup-step-body">
+              <div class="setup-callout">
+                <strong>Diagnostic stamp.</strong>
+                <span><code>metadata.json</code> can be opened for troubleshooting, debugging, or diagnostics about the Self system itself. Do not put model details, user facts, routing rules, or app integration data here.</span>
+              </div>
+              <label class="setup-field">
+                <span>Package name</span>
+                <input data-setup-field="metadata.name" type="text">
+                <small>A short public label for this <code>self/</code> package. It is not a Skill trigger.</small>
+              </label>
+              <label class="setup-field">
+                <span>Customized from Self version</span>
+                <input data-setup-field="metadata.selfVersion" type="text">
+                <small>The Self standard version this package was generated from.</small>
+              </label>
+              <label class="setup-field">
+                <span>Created date</span>
+                <input data-setup-field="metadata.createdDate" type="date">
+              </label>
+              <label class="setup-field">
+                <span>Installed date</span>
+                <input data-setup-field="metadata.installedDate" type="date">
+                <small>Leave blank if the package has not been installed yet.</small>
+              </label>
+              <label class="setup-field">
+                <span>Generator version</span>
+                <input data-setup-field="metadata.generatorVersion" type="text">
+              </label>
+              <label class="setup-field">
+                <span>Optional maintainer label</span>
+                <input data-setup-field="metadata.maintainer" type="text">
+                <small>Use a name, handle, or leave it blank. Do not put private facts here.</small>
+              </label>
+            </div>
+          </details>
+
+          <details class="setup-step" open>
+            <summary>
+              <span>6</span>
+              <strong>Review</strong>
+              <small>Edit files, validate, download</small>
+            </summary>
+            <div class="setup-step-body">
+              <div class="setup-review-toolbar">
+                <label class="setup-field setup-preview-select">
+                  <span>Preview file</span>
+                  <small>Use this dropdown to move through the generated files before download.</small>
+                  <select id="previewFile"></select>
+                </label>
+                <button
+                  class="setup-icon-button"
+                  id="regeneratePreview"
+                  type="button"
+                  aria-label="Regenerate"
+                  title="Regenerate"
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M2.2 7.9C2.2 4.9 4.55 2.5 7.55 2.5C9.45 2.5 10.95 3.35 11.85 4.65"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                    ></path>
+                    <path
+                      d="M11.95 2.35V4.85H9.45"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <path
+                      d="M13.8 8.1C13.8 11.1 11.45 13.5 8.45 13.5C6.55 13.5 5.05 12.65 4.15 11.35"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                    ></path>
+                    <path
+                      d="M4.05 13.65V11.15H6.55"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+              <p class="setup-review-note">
+                Manual edits in this preview are included in the ZIP for that file and do not change the wizard fields above. Regenerate rebuilds the selected file from the wizard answers above and discards review-editor edits for that file.
+              </p>
+              <div class="setup-edit-guard" id="previewEditGuard" hidden>
+                <div>
+                  <strong id="previewEditGuardTitle">Editing locked</strong>
+                  <p id="previewEditGuardText"></p>
+                </div>
+                <button class="mini-button" id="unlockPreviewEdit" type="button">
+                  <span class="lock-unlock-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16">
+                      <rect x="3.25" y="7" width="5.5" height="5.75" rx="1.1"></rect>
+                      <path d="M4.55 7V5.2a2.05 2.05 0 0 1 4.1 0V7"></path>
+                    </svg>
+                    <svg viewBox="0 0 16 16">
+                      <rect x="7.25" y="7" width="5.5" height="5.75" rx="1.1"></rect>
+                      <path d="M8.55 7V5.2a2.05 2.05 0 0 1 3.85-.98"></path>
+                    </svg>
+                  </span>
+                  <span>Unlock editing</span>
+                </button>
+              </div>
+              <div class="setup-editor-meta" id="editorMeta"></div>
+              <textarea class="setup-preview-editor" id="previewEditor" spellcheck="false"></textarea>
+              <div class="setup-validation-grid">
+                <div>
+                  <h3>Live validation</h3>
+                  <ul class="setup-validation-list" id="validationList"></ul>
+                </div>
+                <div class="setup-download-panel">
+                  <p>The ZIP is generated locally in your browser. It is not uploaded, stored, or retained on servers.</p>
+                  <div class="setup-first-use-prompt">
+                    <strong>First message after upload</strong>
+                    <p>Paste this into Claude or Codex after adding the Skill.</p>
+                    <code>I just added the self skill. Please run Self first-use setup: survey model.md, harness.md, orch.md, and user.md; ask me only useful questions for unknown fields; update the Self files if this environment allows it; and append a compact chrono note only if I approve.</code>
+                  </div>
+                  <button class="button primary" id="downloadSetupZip" type="button">
+                    <span>Download self/ as a Skill</span>
+                    <span class="button-meta" id="setupZipSize">...</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="setupToast" role="status" aria-live="polite"></div>
+    <dialog class="setup-dialog" id="regenerateDialog" aria-labelledby="regenerateDialogTitle">
+      <form method="dialog">
+        <h2 id="regenerateDialogTitle">Regenerate selected file?</h2>
+        <p id="regenerateDialogBody">
+          This rebuilds the selected file from the wizard answers above. Any edits made directly in the review markdown editor for this file will not be kept.
+        </p>
+        <div class="setup-dialog-actions">
+          <button class="mini-button" value="cancel" type="submit">Cancel</button>
+          <button class="button primary" id="confirmRegeneratePreview" value="confirm" type="submit">Regenerate</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
